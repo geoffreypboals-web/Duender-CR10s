@@ -19,4 +19,15 @@ Mobile-friendly, step-by-step ("Lego style") build manuals for the Duender famil
 | [**C500-S5**](editions/c500-s5/README.md) | CR-10 S5 (metal only) + new cut 2040/2020 → 500 CoreXY, 4Z, MGN12H, AC bed, MedusaHC-ready | Draft 2026-10-12 (schematic CAD). Not test-built |
 | E220-S1P, C300-V4, C300-MIX24, C300-12V | see the plan | not started |
 
+## Manual builder (any STEP file)
+
+`step_to_manual.py` turns any STEP assembly into a Markdown build manual, one step per sub-assembly, bottom-up. It reads the standard product-structure entities, so it isn't tied to the Duender. Pass `--example` with a Markdown manual to copy its heading levels, "Step N" titles and bullet character. PDF examples aren't supported yet.
+
+```
+python3 step_to_manual.py assembly.step --example my-manual.md -o manual.md
+python3 test_step_to_manual.py
+```
+
+Standard library only. The repo move/rename and the `examples/duender` layout are still to do.
+
 Images are in `images/` and stored with **Git LFS**. Run `git lfs install` once on each machine (Windows D: and lambda2), then `git lfs pull`.
