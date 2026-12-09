@@ -1,5 +1,10 @@
 # Build manuals
 
+> **ARCHIVED**
+> This repository is archived. The active development and manual generation
+> have moved to the Toolchanger-Research repository. See `NOTICE.md` for
+> licensing details.
+
 > **This repo is a partial copy.** It holds only the top-level files of the
 > manual folder (notes, figures, `build_pdf.py`, `make_frame_editions.py`,
 > the CR10-S5 stock parts). The `editions/`, `images/` and `pdf/` folders and

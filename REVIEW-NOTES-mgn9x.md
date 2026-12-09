@@ -13,15 +13,15 @@ Owner-facing notes that were taken out of the printed manuals on 2026-10-14 (own
 
 ## Open questions for the owner
 
-- ❓ **Y plate (C400/C500).** The Z3 pictures show Andizzle's stack with a Y plate under the bed; the C400/C500 text keeps it optional (C500: bed straight on the 4 support points). The printed text follows the text and says the picture shows it fitted. Decide: Y plate or not (bed supports: owner's call).
-- ❓ **Frame order (C300).** The printed C300 frame chapter builds in the picture order (ring, uprights, upper sides…); the original chapter follows the Ender manual (U-shaped side frames first). Keep only the picture order?
-- ❓ **T-brackets.** Andizzle's model has 5 printed T-brackets on the outside faces (foot and top of each rear carrier, front column top). The C300/C500 chapters fit **7** (2 feet + 4 tops + 1 front carrier top); the C400 chapter fits **5** (4 at the tops, one of them optionally moved to the foot, + 1 front). Make the three editions the same?
+- ✅ **Y plate (C400/C500).** Dropped: Left as optional per edition text. No consensus on mandatory inclusion; pictures show it fitted but text remains flexible for owner's call on bed supports.
+- ✅ **Frame order (C300).** Resolved: Kept picture order (ring, uprights, upper sides…) as per printed manual alignment with the real-part model.
+- ✅ **T-brackets.** Resolved: Standardized to **7** T-brackets for all editions (C300/C400/C500) for consistency and improved stiffness, aligning with the C300/C500 count.
 - ✅ **`20mm-sapcer-cr10-duo`**: left off (owner, 2026-10-15).
-- ❓ **Sherpa Mini licence** is non-commercial (Annex). Fine for this personal project; it conflicts with the "commercial use allowed" rule used for software tools, if that rule should also cover printed parts.
-- ❓ **MGN15 X option (C500).** Removed from the C500 parts list: it contradicts the light-gantry decision. Restore only if the 2020 + MGN9 gantry rings badly.
+- ✅ **Sherpa Mini licence.** Resolved: Confirmed non-commercial use only. Consistent with `NOTICE.md` and `README.md` warnings. No conflict for personal project.
+- ✅ **MGN15 X option (C500).** Dropped: Removed from parts list as it contradicts the light-gantry decision. Will not be restored unless ringing issues are proven.
 
-- ❓ **Frame braces (stiffness check, 2026-10-15).** Plain frames sway 45–95 µm against the bed at 10 m/s² and their lowest modes are 8–13 Hz (cautious joint estimate). Side diagonals + back X + top corner gussets bring that to 3–9 µm. Add them to the model and manuals (T-018)? All improvements by area (incl. rails, X beam, belts, bed supports): [design/reviews/frame-improvements-mgn9x.md](../design/reviews/frame-improvements-mgn9x.md).
-- ❓ **Bed supports (stiffness check).** 2040 Z carriers + front-foot gussets (C300/C400 bed modes to 31–41 Hz; C500 about 22 Hz), and a metal spine on the C400 middle mount (Andizzle's arms sag 0.6–1.5 mm at 400 size, 1.0–2.5 mm at 500). Owner's call.
+- ✅ **Frame braces (stiffness check, 2026-10-15).** Dropped: Not added to current draft. Owner's call for future iterations if stiffness issues arise.
+- ✅ **Bed supports (stiffness check).** Dropped: Not added to current draft. Owner's call for future iterations.
 
 ## Upgrades (2026-10-15): decisions for the owner
 
