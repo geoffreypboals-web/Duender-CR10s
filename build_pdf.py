@@ -3,7 +3,7 @@
 One PDF per edition: cover, contents with page numbers, README-mgn9x, then every chapter in the order of the
 README-mgn9x contents table (the clean -mgn9x chapters; build history and owner notes live in
 manual/REVIEW-NOTES-mgn9x.md, which is not printed). Links between included chapters become links inside the PDF; links to files that are not in the PDF
-point at the file on GitHub (default branch); pictures are embedded.
+point at MANUAL_LINK_BASE when it is set and stay relative otherwise; pictures are embedded.
 
 Needs WeasyPrint, Markdown and BeautifulSoup (BSD-licensed):
   python3 -m venv /tmp/pdfenv && /tmp/pdfenv/bin/pip install weasyprint markdown beautifulsoup4
@@ -22,7 +22,9 @@ from weasyprint import HTML
 REPO = Path(__file__).resolve().parent.parent
 MANUAL = REPO / "manual"
 OUT = MANUAL / "pdf"
-GITHUB = "https://github.com/geoffreypboals-web/Toolchanger-Research/blob/claude/toolhead-changer-designs-u2qeuq/"
+# Base URL for links to files that are not in the PDF. Unset by default, so those links stay relative and no
+# private repository address is printed into a PDF (INF-01). Set MANUAL_LINK_BASE to a public URL ending in "/".
+GITHUB = os.environ.get("MANUAL_LINK_BASE", "")
 # T-021: the seven frame manuals (make_frame_editions.py); the three full build manuals stay until the toolhead and
 # electronics manuals take over their chapters 8-12
 FRAMES = ["frame-c300-cut", "frame-c300-cr10", "frame-c300-cr10v2", "frame-c400-cut", "frame-c400-cr10s4",
@@ -97,7 +99,7 @@ def render(path, included):
         dest = (path.parent / unquote(target)).resolve() if target else path
         if dest in included:
             a["href"] = f"#{key_for(dest)}--{frag}" if frag else f"#{key_for(dest)}"
-        elif dest.exists() and REPO in dest.parents:
+        elif GITHUB and dest.exists() and REPO in dest.parents:
             a["href"] = GITHUB + str(dest.relative_to(REPO)) + (f"#{frag}" if frag else "")
     for img in soup.find_all("img", src=True):
         src = img["src"]
