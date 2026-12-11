@@ -13,5 +13,11 @@ They draw on the sources below. Each source keeps its own licence, and nothing h
 
 **Before using any of this commercially** (selling a built printer, a kit or these manuals), replace the Sherpa Mini with a
 commercial-OK extruder. Then re-check every source above.
-The full source list and licence notes are in [Toolchanger-Research `NOTICE.md`](https://github.com/geoffreypboals-web/Toolchanger-Research/blob/claude/toolhead-changer-designs-u2qeuq/NOTICE.md)
-and [`research/README.md`](https://github.com/geoffreypboals-web/Toolchanger-Research/blob/claude/toolhead-changer-designs-u2qeuq/research/README.md).
+Each source's own page (Annex Engineering, Printables, the MedusaHC and Dragon Burner repos, Thingiverse) is the
+authority for its terms. Check it before reusing a part.
+
+## Licence of this repo
+
+The repo's own text, scripts and figures are released under the **GNU General Public License v2** ([`LICENSE`](LICENSE)),
+because they derive from Duender (GPL-2.0). That licence covers only this repo's own work. The components in the table
+above keep their own licences, and the non-commercial terms above still apply to anything built with the Sherpa Mini.
