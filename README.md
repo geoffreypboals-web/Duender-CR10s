@@ -28,7 +28,7 @@ python3 step_to_manual.py assembly.step --example my-manual.md -o manual.md
 python3 test_step_to_manual.py
 ```
 
-Standard library only. The repo move/rename and the `examples/duender` layout are still to do.
+Standard library only. CI runs the same test on every push and pull request (`.github/workflows/tests.yml`, GitHub-hosted runner because this repo is public). The repo move/rename and the `examples/duender` layout are still to do.
 
 Images are in `images/` and stored with **Git LFS**. Run `git lfs install` once on each machine (Windows D: and lambda2), then `git lfs pull`.
 

@@ -1,0 +1,24 @@
+name: tests
+# Runs the repo's unit tests on every push and pull request (board WP-51).
+# GitHub-hosted runner on purpose: this repo is public, and a self-hosted
+# runner on a public repo would run code from fork pull requests on
+# lambda02. The tests use only the Python standard library and need no
+# secrets, so nothing here is sensitive.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v test_step_to_manual
